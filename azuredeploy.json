@@ -4,8 +4,8 @@
   "metadata": {
     "_generator": {
       "name": "bicep",
-      "version": "0.43.8.12551",
-      "templateHash": "9830789734729085214"
+      "version": "0.49.2.45890",
+      "templateHash": "11255668475107584454"
     }
   },
   "parameters": {
@@ -185,8 +185,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.43.8.12551",
-              "templateHash": "7180033327865698493"
+              "version": "0.49.2.45890",
+              "templateHash": "5396157071037984767"
             }
           },
           "resources": []
@@ -223,8 +223,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.43.8.12551",
-              "templateHash": "5916472929786551089"
+              "version": "0.49.2.45890",
+              "templateHash": "9570843389599009441"
             }
           },
           "parameters": {
@@ -280,7 +280,7 @@
           "resources": [
             {
               "type": "Microsoft.Network/networkSecurityGroups",
-              "apiVersion": "2025-05-01",
+              "apiVersion": "2026-01-01",
               "name": "[parameters('networkSecurityGroupName')]",
               "location": "[parameters('location')]",
               "tags": "[parameters('resourceTags')]",
@@ -288,7 +288,7 @@
             },
             {
               "type": "Microsoft.Network/virtualNetworks",
-              "apiVersion": "2025-05-01",
+              "apiVersion": "2026-01-01",
               "name": "[parameters('virtualNetworkName')]",
               "location": "[parameters('location')]",
               "tags": "[parameters('resourceTags')]",
@@ -377,8 +377,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.43.8.12551",
-              "templateHash": "10819671750443806579"
+              "version": "0.49.2.45890",
+              "templateHash": "11619570455536646232"
             }
           },
           "parameters": {
@@ -404,7 +404,7 @@
           "resources": [
             {
               "type": "Microsoft.Web/sites",
-              "apiVersion": "2024-11-01",
+              "apiVersion": "2025-03-01",
               "name": "[parameters('appServiceName')]",
               "location": "[parameters('location')]",
               "properties": {
@@ -457,8 +457,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.43.8.12551",
-              "templateHash": "213987241777966084"
+              "version": "0.49.2.45890",
+              "templateHash": "13353941888693114248"
             }
           },
           "parameters": {
@@ -544,6 +544,7 @@
                   "http20Enabled": false,
                   "ftpsState": "Disabled",
                   "use32BitWorkerProcess": false,
+                  "phpVersion": "[if(parameters('deployOnLinux'), null(), 'OFF')]",
                   "linuxFxVersion": "[if(parameters('deployOnLinux'), 'DOTNETCORE|10.0', null())]"
                 }
               },
@@ -570,6 +571,7 @@
                   "ftpsState": "Disabled",
                   "use32BitWorkerProcess": false,
                   "minTlsVersion": "1.3",
+                  "phpVersion": "[if(parameters('deployOnLinux'), null(), 'OFF')]",
                   "linuxFxVersion": "[if(parameters('deployOnLinux'), 'DOTNETCORE|10.0', null())]"
                 }
               },
@@ -625,8 +627,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.43.8.12551",
-              "templateHash": "10746318683995637450"
+              "version": "0.49.2.45890",
+              "templateHash": "2423969441166501279"
             }
           },
           "parameters": {
@@ -652,7 +654,7 @@
           "resources": [
             {
               "type": "Microsoft.OperationalInsights/workspaces",
-              "apiVersion": "2025-07-01",
+              "apiVersion": "2026-03-01",
               "name": "[parameters('logAnalyticsAccountName')]",
               "location": "[parameters('location')]",
               "tags": "[parameters('resourceTags')]",
@@ -667,7 +669,7 @@
           "outputs": {
             "workspaceId": {
               "type": "string",
-              "value": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', parameters('logAnalyticsAccountName')), '2025-07-01').customerId]"
+              "value": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', parameters('logAnalyticsAccountName')), '2026-03-01').customerId]"
             }
           }
         }
@@ -706,8 +708,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.43.8.12551",
-              "templateHash": "16684463389255768629"
+              "version": "0.49.2.45890",
+              "templateHash": "17979906043964972478"
             }
           },
           "parameters": {
@@ -760,7 +762,7 @@
           "resources": [
             {
               "type": "Microsoft.KeyVault/vaults",
-              "apiVersion": "2025-05-01",
+              "apiVersion": "2026-05-15",
               "name": "[parameters('keyVaultName')]",
               "location": "[parameters('location')]",
               "tags": "[parameters('resourceTags')]",
@@ -812,7 +814,7 @@
             {
               "condition": "[not(equals(parameters('privateEndpointName'), 'None'))]",
               "type": "Microsoft.Network/privateEndpoints",
-              "apiVersion": "2025-05-01",
+              "apiVersion": "2026-01-01",
               "name": "[parameters('privateEndpointName')]",
               "location": "[parameters('location')]",
               "tags": "[parameters('resourceTags')]",
@@ -844,7 +846,7 @@
             {
               "condition": "[not(equals(parameters('privateEndpointName'), 'None'))]",
               "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-              "apiVersion": "2025-05-01",
+              "apiVersion": "2026-01-01",
               "name": "[format('{0}/{1}', parameters('privateEndpointName'), 'default')]",
               "properties": {
                 "privateDnsZoneConfigs": [
@@ -881,7 +883,7 @@
           "outputs": {
             "keyVaultURL": {
               "type": "string",
-              "value": "[reference(resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName')), '2025-05-01').vaultUri]"
+              "value": "[reference(resourceId('Microsoft.KeyVault/vaults', parameters('keyVaultName')), '2026-05-15').vaultUri]"
             }
           }
         }
@@ -947,8 +949,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.43.8.12551",
-              "templateHash": "894918832446088149"
+              "version": "0.49.2.45890",
+              "templateHash": "15464569428311684334"
             }
           },
           "functions": [
@@ -1070,7 +1072,7 @@
             "logAnalyticsWorkspace": {
               "existing": true,
               "type": "Microsoft.OperationalInsights/workspaces",
-              "apiVersion": "2025-07-01",
+              "apiVersion": "2026-03-01",
               "name": "[parameters('logAnalyticsWorkspaceName')]"
             },
             "appServiceName_appsettings": {
@@ -1091,13 +1093,14 @@
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:CRL:Source', parameters('deployOnLinux')))]": "Storage",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:EnableCertificateStorage', parameters('deployOnLinux')))]": "true",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:LoggingConfig:WorkspaceId', parameters('deployOnLinux')))]": "[parameters('logAnalyticsWorkspaceId')]",
-                "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:LoggingConfig:SharedKey', parameters('deployOnLinux')))]": "[listKeys('logAnalyticsWorkspace', '2025-07-01').primarySharedKey]",
+                "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:LoggingConfig:SharedKey', parameters('deployOnLinux')))]": "[listKeys('logAnalyticsWorkspace', '2026-03-01').primarySharedKey]",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:KeyVaultConfig:KeyVaultURL', parameters('deployOnLinux')))]": "[parameters('keyVaultURL')]",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:CertificateStorage:TableStorageEndpoint', parameters('deployOnLinux')))]": "[parameters('StorageAccountTableUrl')]",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:KeyVaultConfig:RootCertificateConfig:CertificateName', parameters('deployOnLinux')))]": "SCEPman-Root-CA-V1",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:KeyVaultConfig:RootCertificateConfig:KeyType', parameters('deployOnLinux')))]": "[parameters('caKeyType')]",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:KeyVaultConfig:RootCertificateConfig:KeySize', parameters('deployOnLinux')))]": "[parameters('caKeySize')]",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:KeyVaultConfig:RootCertificateConfig:Subject', parameters('deployOnLinux')))]": "[format('CN=SCEPman-Root-CA-V1, OU={0}, O=\"{1}\"', subscription().tenantId, parameters('OrgName'))]",
+                "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:KeyVaultConfig:RootCertificateConfig:CaRsaSignatureAlgorithm', parameters('deployOnLinux')))]": "RS384",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:OCSP:UseAuthorizedResponder', parameters('deployOnLinux')))]": "true",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:ValidityClockSkewMinutes', parameters('deployOnLinux')))]": "1440"
               }
@@ -1163,8 +1166,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.43.8.12551",
-              "templateHash": "7062863906074944868"
+              "version": "0.49.2.45890",
+              "templateHash": "12709702032466545507"
             }
           },
           "functions": [
@@ -1249,7 +1252,7 @@
             "logAnalyticsWorkspace": {
               "existing": true,
               "type": "Microsoft.OperationalInsights/workspaces",
-              "apiVersion": "2025-07-01",
+              "apiVersion": "2026-03-01",
               "name": "[parameters('logAnalyticsWorkspaceName')]"
             },
             "appServiceName_appsettings": {
@@ -1262,7 +1265,7 @@
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:SCEPman:URL', parameters('deployOnLinux')))]": "[parameters('scepmanUrl')]",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:AuthConfig:TenantId', parameters('deployOnLinux')))]": "[subscription().tenantId]",
                 "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:LoggingConfig:WorkspaceId', parameters('deployOnLinux')))]": "[parameters('logAnalyticsWorkspaceId')]",
-                "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:LoggingConfig:SharedKey', parameters('deployOnLinux')))]": "[listKeys('logAnalyticsWorkspace', '2025-07-01').primarySharedKey]"
+                "[format('{0}', __bicep.convertVariableNameToLinux('AppConfig:LoggingConfig:SharedKey', parameters('deployOnLinux')))]": "[listKeys('logAnalyticsWorkspace', '2026-03-01').primarySharedKey]"
               }
             },
             "appServiceName_websettings": {
@@ -1319,8 +1322,8 @@
           "metadata": {
             "_generator": {
               "name": "bicep",
-              "version": "0.43.8.12551",
-              "templateHash": "12926206839176750103"
+              "version": "0.49.2.45890",
+              "templateHash": "8741161666939663795"
             }
           },
           "parameters": {
@@ -1494,7 +1497,7 @@
           "resources": [
             {
               "type": "Microsoft.Storage/storageAccounts",
-              "apiVersion": "2025-06-01",
+              "apiVersion": "2026-06-01",
               "name": "[parameters('StorageAccountName')]",
               "location": "[parameters('location')]",
               "tags": "[parameters('resourceTags')]",
@@ -1547,7 +1550,7 @@
             {
               "condition": "[not(equals(parameters('privateEndpointName'), 'None'))]",
               "type": "Microsoft.Network/privateEndpoints",
-              "apiVersion": "2025-05-01",
+              "apiVersion": "2026-01-01",
               "name": "[parameters('privateEndpointName')]",
               "location": "[parameters('location')]",
               "tags": "[parameters('resourceTags')]",
@@ -1579,7 +1582,7 @@
             {
               "condition": "[not(equals(parameters('privateEndpointName'), 'None'))]",
               "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
-              "apiVersion": "2025-05-01",
+              "apiVersion": "2026-01-01",
               "name": "[format('{0}/{1}', parameters('privateEndpointName'), 'default')]",
               "properties": {
                 "privateDnsZoneConfigs": [
@@ -1616,7 +1619,7 @@
           "outputs": {
             "storageAccountTableUrl": {
               "type": "string",
-              "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('StorageAccountName')), '2025-06-01').primaryEndpoints.table]"
+              "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', parameters('StorageAccountName')), '2026-06-01').primaryEndpoints.table]"
             }
           }
         }
